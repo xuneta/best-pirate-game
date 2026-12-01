@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt &amp; Powder — A Pirate's Fortune</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="sea" width="1280" height="800"></canvas>
+
+  <div id="topbar" class="panel">
+    <div class="brand">⚓ SALT &amp; POWDER</div>
+    <div class="stat" id="stat-gold">🪙 Gold <b>120</b></div>
+    <div class="stat" id="stat-score">★ Score <b>0</b></div>
+    <div class="stat" id="stat-ships">💀 Sunk <b>0</b></div>
+    <div class="hullwrap"><span>HULL</span><div class="bar"><div id="hull-fill"></div></div></div>
+    <div class="stat" id="stat-day">Day <b>1</b></div>
+  </div>
+
+  <div id="windrose" class="panel" title="Wind — sail with it to go faster">
+    <div id="wind-arrow">➤</div>
+    <div id="wind-label">WIND<br><b id="wind-name">E</b> · <span id="wind-speed">12</span> kn</div>
+  </div>
+
+  <div id="crew-panel" class="panel">
+    <h2>⚓ CREW &amp; CARGO</h2>
+    <div class="row"><span>👥 Crew</span><b id="crew-count">14 / 20</b></div>
+    <div class="row"><span>⛵ Sails</span><b id="sail-state">Half sail</b></div>
+    <div class="row"><span>💣 Cannonballs</span><b id="ammo-count">40</b></div>
+    <div class="row"><span>🍺 Rum</span><b id="cargo-rum">0</b></div>
+    <div class="row"><span>🌶️ Spice</span><b id="cargo-spice">0</b></div>
+    <div class="row"><span>🧵 Silk</span><b id="cargo-silk">0</b></div>
+    <div class="row total"><span>⚖️ Hold</span><b id="cargo-total">0 / 30</b></div>
+    <div class="hint" id="cargo-hint">A heavy hold slows the ship.<br>More crew = faster reload.</div>
+  </div>
+
+  <div id="helm-help" class="panel">
+    <b>HELM</b> — W/S sails · A/D turn · <b>Click</b> fire cannons<br>
+    <b>E</b> dock at a port · <b>M</b> mute · <b>P</b> pause
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="chart" class="panel" title="Charted sea — your ship, ports, enemies and treasure">
+    <canvas id="minimap" width="190" height="140"></canvas>
+    <div class="chart-label">CHARTED SEA</div>
+  </div>
+
+  <div id="port-panel" class="panel hidden">
+    <h2 id="port-name">PORT KESTREL</h2>
+    <p class="port-sub">Trade cargo, hire crew, patch the hull.</p>
+    <table id="trade-table">
+      <thead><tr><th>Good</th><th>Buy</th><th>Sell</th><th>Hold</th><th></th></tr></thead>
+      <tbody id="trade-body"></tbody>
+    </table>
+    <div class="port-actions">
+      <button id="btn-hire">👥 Hire crew — 15g</button>
+      <button id="btn-repair">🔧 Repair hull — 20g</button>
+      <button id="btn-leave">⛵ Set sail (E)</button>
+    </div>
+    <p class="port-note" id="port-note"></p>
+  </div>
+
+  <div id="title-screen">
+    <div class="title-inner">
+      <div class="title-kicker">A PIRATE GAME OF WIND, POWDER &amp; PLUNDER</div>
+      <h1>SALT &amp; POWDER</h1>
+      <p class="title-sub">Captain the <b>Sea Gull</b> across a charted sea. Outrun the wind,
+      outgun the <b>Crimson Eel</b> and her sisters, and fill your hold with rum,
+      spice and silk. Reach <b>5,000 gold</b> to retire a legend.</p>
+      <button id="btn-sail">⛵ SET SAIL</button>
+      <div class="title-controls">
+        <span><b>W / S</b> raise &amp; lower sails</span>
+        <span><b>A / D</b> turn the helm</span>
+        <span><b>Mouse</b> aim the cannon arc</span>
+        <span><b>Click</b> fire a broadside</span>
+        <span><b>E</b> dock &amp; trade at a port</span>
+      </div>
+      <p class="title-foot">An original game — art, names and sounds made for this sea. No network needed.</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="hidden">
+    <div class="title-inner">
+      <h1 id="end-title">THE SEA CLAIMS ANOTHER</h1>
+      <p id="end-stats" class="title-sub"></p>
+      <button id="btn-again">↻ SAIL AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
